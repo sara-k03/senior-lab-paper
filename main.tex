@@ -1,0 +1,303 @@
+\documentclass[10pt]{article}
+\usepackage{graphicx}
+\usepackage{fullpage}
+
+\usepackage{parskip}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{setspace}
+\usepackage{url}
+\onehalfspacing
+
+\title{Measuring Viscosity of Water and Glycerol Solution via Particle Tracking}
+\author{Sarayu Kondaveeti, Mary Elting}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Abstract}
+
+Well written, concise abstract with system
+studied, methodology, key results
+(uncertainties), and relation to literature.
+
+TBA
+
+\section{Introduction}
+
+\subsection{Motivation}
+
+Our experimental goal was to determine an empirical value for viscosity, $\eta$, of pure water and a solution of 50\% water 
+and 50\% glycerol by measuring the diffusion coefficient, $D$, via particle tracking. \\
+\\
+In biophysics, researchers often measure the viscosity inside cells to understand what implications certain properties of cells may have. 
+In 2009, Kuimova et al.~\cite{kuimova2009} showed that the viscosity inside living cells increased as the cells underwent light-induced death. This was 
+especially relevant to photodynamic therapy, a cancer treatment where singlet oxygen is used to kill cells. The amount of damage done by the
+singlet oxygen depends on how far it can travel before it decays, which depends on viscosity. \\
+\\
+We cannot measure the viscosity inside cells applying the same methodology as we would to macroscopic systems. One method that has been used to measure the 
+viscosity inside cell nuclei involves observing the movement and fusion of cellular components~\cite{schirber2018}. Experiments in particle tracking, such as our own, help develop
+this sort of similar methodology for future endeavors.
+
+\subsection{Background}
+
+\subsubsection{Stokes-Einstein Equation}
+
+In order to determine an empirical value for viscosity, we used the Stokes-Einstein Equation~\cite{einstein1905,jia2007},
+
+\begin{equation}
+    D = \frac{k_B T}{6 \pi \eta a},
+    \label{eq:Stokes-Einstein-1}
+\end{equation}
+
+where $k_B$ is Boltzmann's constant, $T$ is the temperature, $a$ is the bead radius, $\eta$ is viscosity, and $D$ is the diffusion coefficient. 
+The temperature is room temperature, $22^{\circ}$ (or 295.15 K), the bead radius is 65 nm (see Appendix A), and the diffusion coefficient, $D$, 
+is what we experimentally measured to determine viscosity, $\eta$. For convenience, we solve the Stokes-Einstein equation for $\eta$,
+
+\begin{equation}
+    \eta = \frac{k_B T}{6 \pi D a},
+    \label{eq:Stokes-Einstein-2}
+\end{equation}
+
+\subsubsection{Diffusion Coefficient}
+
+$D$ is derived from the relationship between Mean-Squared Displacement and lag time~\cite{berg1993}, 
+
+\begin{equation}
+    <r^2> = 4 D \tau,
+    \label{eq:diffusion-coeff}
+\end{equation}
+
+where $<r^2>$ is Mean-Squared Displacement and $\tau$ is lag time. Lag time is the number of frames that have passed at a certain point multiplied by time per frame 
+(1/16.07 s, in this experiment). Lag time is essentially a way to separate time by frame. Mean-Squared Displacement is the average of the displacement-squared of
+every pair spots $\tau$ apart, where a spot is defined as a point where a tracked bead is detected. To clarify what we mean by this, let us take the example of a bead
+that is detected at four different frames. We would like to calculate $<r^2>$ of this bead at $\tau = 2$. We would take the displacement-squared of the bead between frames
+1 \& 3 and 2 \& 4 because both of these pairs are 2 frames apart. Then, we would average both of these displacement-squared values which would give us $<r^2>$ at $\tau = 2$. \\
+\\
+The constant, 4, in Eq. 3 comes from the fact that we are working in two dimensions. This constant would change if we were to increase or decrease the number of dimensions~\cite{berg1993}.
+
+\subsection{Overview of Experimental Technique and Goals}
+
+We tracked fluorescent beads of diameter 130 nm in both pure water and a solution of 50\% water and 50\% glycerol under a confocal microscope. We then plotted the Mean-Squared Displacement 
+vs. lag time to extract $D$ from the slope (by dividing the slope by 4). We also plotted Mean-Squared Displacement vs. lag time on a logarithmic scale. The slope of $<r^2>$ vs. $\tau$ on a logarithmic scale, 
+which we define as $\alpha$ tells us if the particles are exhibiting true diffusion. For a particle to be truly diffusion, every movement it makes has to be statistically independent. If $\alpha = 1$, 
+the particle is truly diffusing. If $\alpha$ is not equal to 1, there may be an external factors influencing the particles~\cite{metzler2000}. Understanding this helps us determine possible sources of error. 
+After obtaining an experimental value for $D$, we calculated $\eta$ using Eq. 2. 
+
+\subsection{Summary}
+
+Our method yielded accurate results for the solution of 50\% glycerol and 50\% water (within error). Our experimental value for water was not accurate within error but may be because of external factors captured 
+by its large $\alpha$ value.
+
+\section{Experimental Methods}
+
+\subsection{Equipment and Experimental Procedure}
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\makebox[1\textwidth]{%
+        \includegraphics[width=0.49\textwidth]{plots/frame-1.png}\hfill
+        \includegraphics[width=0.49\textwidth]{plots/frame-2.png}%
+    }}
+    \caption{This captures the 78th and 79th frames of one of the pure water samples.}
+    \label{fig:frames}
+\end{figure}
+
+We imaged the particles under a confocal microscope. Finish talking about the microscope
+
+Mention how valid tracks are determined
+
+\subsection{Fitting Procedure}
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.2\textwidth]{plots/msd.png}}
+    \caption{Add caption here}
+    \label{fig:msd-plot}
+\end{figure}
+
+Explain figure here
+
+\subsubsection{Determining Diffusivity}
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.2\textwidth]{plots/loglog_msd.png}}
+    \caption{Add caption here}
+    \label{fig:log-msd-plot}
+\end{figure}
+
+Explain figure here
+
+\subsection{Sources of Uncertainty}
+
+Statistical error
+
+Experimental error
+
+\section{Results}
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.2\textwidth]{plots/combined-beehives.png}}
+    \caption{Add caption here}
+    \label{fig:combined-beehives}
+\end{figure}
+
+Type here
+
+\section{Discussion}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        Water & Experimental & Expected at 22$^\circ$C & $\alpha$ \\
+        \hline
+        Diffusion Coefficient, $D$ ($\mu$m$^2$/s) & $6.31 \pm 0.84$ & 3.48~\cite{antonpaar_water} & \multirow{2}{*}{$1.29 \pm 0.06$} \\
+        \cline{1-3}
+        Viscosity, $\eta$ (mPa$\cdot$s) & $0.58 \pm 0.07$ & 0.95~\cite{antonpaar_water} & \\
+        \hline
+    \end{tabular}
+    \caption{Add caption here}
+    \label{tab:water-values}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        50\% Glycerol 50\% Water & Experimental & Expected at 22$^\circ$C & $\alpha$ \\
+        \hline
+        Diffusion Coefficient, $D$ ($\mu$m$^2$/s) & $0.54 \pm 0.12$ & 0.60~\cite{cheng2008} & \multirow{2}{*}{$1.08 \pm 0.09$} \\
+        \cline{1-3}
+        Viscosity, $\eta$ (mPa$\cdot$s) & $6.13 \pm 1.33$ & 5.57~\cite{cheng2008} & \\
+        \hline
+    \end{tabular}
+    \caption{Add caption here}
+    \label{tab:glycerol-values}
+\end{table}
+
+\subsection{Discrepancies}
+
+Type here
+
+\subsection{Improvements}
+
+Type here
+
+\section{Conclusion}
+
+Results clearly summarized, including
+uncertainties. Connection to big picture motivation. Reader feels satisfied.
+
+Type here
+
+\appendix 
+
+\section{Choosing Bead Size}
+
+Before actually conducting the experiment, we had to decide on what size beads to use. At this point in the experimental process, 
+we did not know the exact frame rate or what exact combinations of water and glycerol we would use. We only knew the frame rate would be between 10 and 50 Hz, 
+so we calculated values at both. We wanted the per-frame displacement to be larger than the localization error of the confocal microscope (about 5--10 nm) but small enough to link 
+beads from frame to frame.\\
+\\
+We made a table of the per-frame displacement of different bead sizes in pure water and pure glycerol. Each of the diffusion coefficients is calculated from Eq.~\ref{eq:Stokes-Einstein-1} using each of
+the individual bead sizes and expected viscosity values at $25^{\circ}$C. Per-frame displacement is calculated using the following formula, 
+
+\begin{equation}
+    \Delta r = \sqrt{4D\Delta t},
+    \label{eq:per-frame-disp}
+\end{equation}
+
+where $\Delta r$ is per-frame displacement, $D$ is diffusion coefficient, and $\Delta t$ is time between frames. The values in the table ended up having little relation
+to the actual experiment because the actual experimental calculations used $T = 22^{\circ}$C, 50\% glycerol rather than pure glycerol, and a frame rate of 16.07 Hz. We chose the 130 nm fluorescent beads because they are several times larger 
+than the localization error while still giving a large per-frame displacement and may have been easier to image than iron beads. 
+
+\begin{table}[H]
+    \centering
+    \small
+    \makebox[\textwidth][c]{%
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline
+        \multirow{2}{*}{Diameter ($\mu$m)} & \multirow{2}{*}{Material} & \multicolumn{3}{c|}{Water} & \multicolumn{3}{c|}{Glycerol} \\
+        \cline{3-8}
+        & & $D$ ($\mu$m$^2$/s) & $\Delta r_{10\,\text{Hz}}$ ($\mu$m) & $\Delta r_{50\,\text{Hz}}$ ($\mu$m) & $D$ ($\mu$m$^2$/s) & $\Delta r_{10\,\text{Hz}}$ ($\mu$m) & $\Delta r_{50\,\text{Hz}}$ ($\mu$m) \\
+        \hline
+        0.024 & Iron & 20.45 & 2.86 & 1.279 & 0.01948 & 0.08828 & 0.03948 \\
+        \hline
+        0.040 & Fluorescent & 12.27 & 2.215 & 0.9907 & 0.01169 & 0.06838 & 0.03058 \\
+        \hline
+        0.130 & Fluorescent & 3.775 & 1.229 & 0.5495 & 0.003597 & 0.03793 & 0.01696 \\
+        \hline
+        0.240 & Iron & 2.045 & 0.9044 & 0.4045 & 0.001948 & 0.02792 & 0.01249 \\
+        \hline
+        0.520 & Fluorescent & 0.9437 & 0.6144 & 0.2748 & 0.0008993 & 0.01897 & 0.008482 \\
+        \hline
+        0.780 & Fluorescent & 0.6292 & 0.5017 & 0.2244 & 0.0005995 & 0.01549 & 0.006925 \\
+        \hline
+        0.860 & Fluorescent & 0.5706 & 0.4778 & 0.2137 & 0.0005438 & 0.01475 & 0.006595 \\
+        \hline
+        0.880 & Iron & 0.5577 & 0.4723 & 0.2112 & 0.0005314 & 0.01458 & 0.00652 \\
+        \hline
+        1 & Iron & 0.4907 & 0.4431 & 0.1981 & 0.0004676 & 0.01368 & 0.006116 \\
+        \hline
+        3 & Fluorescent & 0.1636 & 0.2558 & 0.1144 & 0.0001559 & 0.007896 & 0.003531 \\
+        \hline
+        10 & Iron & 0.04907 & 0.1401 & 0.06266 & $4.676\times10^{-5}$ & 0.004325 & 0.001934 \\
+        \hline
+    \end{tabular}}
+    \caption{All values were calculated using values associated with pure glycerol and pure water and with $25^{\circ}$C as $T$.}
+    \label{tab:bead-sizes}
+\end{table}
+
+\section{Derivation of Expectation Values}
+
+The following calculation is from a formula from Cheng~\cite{cheng2008} that predicts viscosities of mixes of glycerol and water. 
+To obtain an expectation value from this formula, we used $22^{\circ}$C as T and 0.50 as $C_m$ (since our solution was 50\% glycerol).
+
+First, we used Cheng's formulas that predict the viscosities of the components. 
+
+\begin{align*}
+    \mu_w &= 1.790 \exp\left[\frac{(-1230 - T)\,T}{36100 + 360\,T}\right] = 1.790 \exp\left[\frac{(-1252)(22)}{44020}\right] = 0.957~\text{mPa}\cdot\text{s} \tag{Cheng 21} \\
+    \mu_g &= 12100 \exp\left[\frac{(-1233 + T)\,T}{9900 + 70\,T}\right] = 12100 \exp\left[\frac{(-1211)(22)}{11440}\right] = 1178.6~\text{mPa}\cdot\text{s} \tag{Cheng 22}
+\end{align*}
+
+Then, we determined temperature-dependent coefficients used in Cheng's formula. 
+
+\begin{align*}
+    a &= 0.705 - 0.0017\,T = 0.705 - 0.0374 = 0.6676 \tag{Cheng 12} \\
+    b &= (4.9 + 0.036\,T)\,a^{2.5} = (5.692)(0.6676)^{2.5} = 2.073 \tag{Cheng 13}
+\end{align*}
+
+Next, we determined a weighting factor, which Cheng refers to as $\alpha$. In order to not confuse this with the $\alpha$ used in our experiments,
+we renamed this variable to $\alpha_c$ for the purpose of this calculation. 
+
+\begin{align*}
+    \alpha_c &= 1 - C_m + \frac{a\,b\,C_m(1 - C_m)}{a\,C_m + b\,(1 - C_m)} \tag{Cheng 11} \\
+    &= 0.5 + \frac{(0.6676)(2.073)(0.25)}{0.3338 + 1.0364} = 0.5 + \frac{0.3460}{1.3702} = 0.7525
+\end{align*}
+
+Finally, we calculate the predicted viscosity value. 
+
+\begin{align*}
+    \mu &= \mu_w^{\alpha_c}\,\mu_g^{1-\alpha_c} = \mu_g \exp(A\alpha_c), \qquad A = \ln\left(\frac{\mu_w}{\mu_g}\right) \tag{Cheng 5--6} \\
+    A &= \ln\left(\frac{0.957}{1178.6}\right) = -7.116 \\
+    \mu &= 1178.6 \exp(-7.116 \times 0.7525) = 5.57~\text{mPa}\cdot\text{s}
+\end{align*}
+
+In order to find an expected diffusion coefficient, we use the Stokes-Einstein equation (specifically, the form in Eq. 1). 
+
+\begin{align*}
+    D_{\text{gly}} = D_w \frac{\eta_w}{\eta_{\text{gly}}} = 3.48 \times \frac{0.95}{5.57} = 0.59~\mu\text{m}^2/\text{s}
+\end{align*}
+
+
+\bibliographystyle{unsrt}
+\bibliography{main}
+\end{document}
