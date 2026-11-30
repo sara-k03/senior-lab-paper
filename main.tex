@@ -22,13 +22,15 @@
 
 \section{Abstract}
 
-Particle tracking is used to determine the viscosity of microscopic systems. It is most popular in biophysics where 
+Particle tracking is used to determine the viscosity of microscopic systems. It is most popular in biophysics, where 
 it is used to understand the conditions inside a cell, which helps researchers refine cancer treatment methods. We present 
 a variation of this method that aims to use particle tracking of beads under a confocal microscope to determine the diffusion 
-coefficient of pure water and a solution of 50\% glycerol 50\% water. We use the experimental values of the diffusion coefficients
-to determine experimental viscosity values using the Stokes-Einstein equation. These experimental values are then compared to expected
-values from literature and known manufacturers. Within error, our experimental results were correct for 50\% glycerol 50\% water. 
-There was discrepancy in our experimental results for water, which may be attributed drift alongside other external factors.  
+coefficient of pure water and a solution of 50\% glycerol 50\% water. We use the experimental values of the diffusion coefficients, $D$, 
+to determine experimental viscosity values, $\eta$, using the Stokes-Einstein equation. These experimental values are then compared to expected
+values from literature and known manufacturers. For the glycerol solution, we measured $D = 0.54 \pm 0.12$ $\mu$m$^2$/s and $\eta = 6.13 \pm 1.33$ mPa$\cdot$s, which agree within
+uncertainty with the expected values of 0.59 $\mu$m$^2$/s and 5.57 mPa$\cdot$s. For water, we measured $D = 6.31 \pm 0.84$ $\mu$m$^2$/s and
+$\eta = 0.53 \pm 0.07$ mPa$\cdot$s, which do not agree with the expected values of 3.48 $\mu$m$^2$/s and 0.95 mPa$\cdot$s. This may be attributed to drift alongside other 
+external factors.  
 
 \section{Introduction}
 
@@ -42,7 +44,7 @@ In 2009, Kuimova et al.~\cite{kuimova2009} showed that the viscosity inside livi
 especially relevant to photodynamic therapy, a cancer treatment where singlet oxygen is used to kill cells. The amount of damage done by the
 singlet oxygen depends on how far it can travel before it decays, which depends on viscosity. \\
 \\
-We cannot measure the viscosity inside cells applying the same methodology as we would to macroscopic systems. One method that has been used to measure the 
+We cannot measure the viscosity inside cells by applying the same methodology as we would to macroscopic systems. One method that has been used to measure the 
 viscosity inside cell nuclei involves observing the movement and fusion of cellular components~\cite{schirber2018}. Experiments in particle tracking, such as our own, help develop
 this sort of similar methodology for future endeavors.
 
@@ -61,11 +63,11 @@ In order to determine an empirical value for viscosity, we used the Stokes-Einst
 \end{equation}
 
 where $k_B$ is Boltzmann's constant, $T$ is the temperature, $a$ is the bead radius, $\eta$ is viscosity, and $D$ is the diffusion coefficient. 
-The temperature is room temperature, $22^{\circ}$ (or 295.15 K), the bead radius is 65 nm (see Appendix A), and the diffusion coefficient, $D$, 
+The temperature is room temperature, $22^{\circ}$C (or 295.15 K), the bead radius is 65 nm (see Appendix A), and the diffusion coefficient, $D$, 
 is what we experimentally measured to determine viscosity, $\eta$. For convenience, we solve the Stokes-Einstein equation for $\eta$,
 
 \begin{equation}
-    \eta = \frac{k_B T}{6 \pi D a},
+    \eta = \frac{k_B T}{6 \pi D a}.
     \label{eq:Stokes-Einstein-2}
 \end{equation}
 
@@ -80,9 +82,9 @@ $D$ is derived from the relationship between Mean-Squared Displacement and lag t
 
 where $<r^2>$ is Mean-Squared Displacement and $\tau$ is lag time. Lag time is the number of frames that have passed at a certain point multiplied by time per frame 
 (1/16.07 s, in this experiment). Lag time is essentially a way to separate time by frame. Mean-Squared Displacement is the average of the displacement-squared of
-every pair spots $\tau$ apart, where a spot is defined as a point where a tracked bead is detected. To clarify what we mean by this, let us take the example of a bead
+every pair of spots $\tau$ apart, where a spot is defined as a point where a tracked bead is detected. To clarify what we mean by this, let us take the example of a bead
 that is detected at four different frames. We would like to calculate $<r^2>$ of this bead at $\tau = 2$. We would take the displacement-squared of the bead between frames
-1 \& 3 and 2 \& 4 because both of these pairs are 2 frames apart. Then, we would average both of these displacement-squared values which would give us $<r^2>$ at $\tau = 2$. \\
+1 \& 3 and 2 \& 4 because both of these pairs are 2 frames apart. Then, we would average both of these displacement-squared values, which would give us $<r^2>$ at $\tau = 2$. \\
 \\
 The constant, 4, in Eq. 3 comes from the fact that we are working in two dimensions. This constant would change if we were to increase or decrease the number of dimensions~\cite{berg1993}.
 
@@ -91,12 +93,12 @@ The constant, 4, in Eq. 3 comes from the fact that we are working in two dimensi
 We tracked fluorescent beads of diameter 130 nm in both pure water and a solution of 50\% water and 50\% glycerol under a confocal microscope. We then plotted the Mean-Squared Displacement 
 vs. lag time to extract $D$ from the slope (by dividing the slope by 4). We also plotted Mean-Squared Displacement vs. lag time on a logarithmic scale. The slope of $<r^2>$ vs. $\tau$ on a logarithmic scale, 
 which we define as $\alpha$, tells us if the particles are exhibiting true diffusion.  If $\alpha = 1$, 
-the particle is truly diffusing. If $\alpha$ is not equal to 1, there may be an external factors influencing the particles~\cite{metzler2000}. Understanding this helps us determine possible sources of error. 
+the particle is truly diffusing. If $\alpha$ is not equal to 1, there may be external factors influencing the particles~\cite{metzler2000}. Understanding this helps us determine possible sources of error. 
 After obtaining an experimental value for $D$, we calculated $\eta$ using Eq. 2. 
 
 \subsection{Summary}
 
-Our method yielded accurate results for the solution of 50\% glycerol and 50\% water (within error). Our experimental value for water was not accurate within error but may be because of external factors captured 
+Our method yielded accurate results for the solution of 50\% glycerol and 50\% water (within error). Our experimental value for water was not accurate within error, but this may be because of external factors captured 
 by its large $\alpha$ value.
 
 \section{Experimental Methods}
@@ -114,14 +116,14 @@ by its large $\alpha$ value.
 \end{figure}
 
 We imaged the particles under a confocal microscope. A confocal microscope images one 2D layer of a 3D sample. 
-This means when the particles are being imaged, one particle track only lasts for as long as a bead stays in the layer 
+This means that when the particles are being imaged, one particle track only lasts for as long as a bead stays in the layer 
 being imaged. Figure 1 shows two consecutive frames of one of the water samples. In the second image, some of the beads 
-from the previous frame are no longer there (therefore, the track of those beads has ended). We considered particles tracks 
+from the previous frame are no longer there (therefore, the tracks of those beads have ended). We considered particle tracks 
 to be invalid if they were too short or if they appeared to be stuck to the slide and not moving. Since it was inevitable that
 several of the particle tracks would be invalid, we imaged three samples of each solution to maximize the number of valid tracks. 
 
 The images from the confocal microscope are also associated with a localization error, meaning that every tracked spot
-is off by roughly 5-10 nm. However, this error is negligible because the per-frame displacement of the beads
+is off by roughly 5--10 nm. However, this error is negligible because the per-frame displacement of the beads
 is much larger (see Appendix A).
 
 \subsection{Fitting Procedure}
@@ -130,18 +132,18 @@ is much larger (see Appendix A).
     \centering
     \makebox[\textwidth][c]{\includegraphics[width=1.2\textwidth]{plots/msd.png}}
     \caption{Each colored, solid track is the Mean-Squared Displacement vs. Lag Time for a valid track. The colored, dotted lines are 
-    the linear fits for each of valid tracks. The solid, black line is the average.}
+    the linear fits for each of the valid tracks. The solid, black line is the average.}
     \label{fig:msd-plot}
 \end{figure}
 
 As established by Eq. 3, the diffusion coefficient is calculated from the linear relationship between Mean-Squared Displacement and lag time. 
-Therefore, every valid track is fitted with a linear fit using np.polyfit from the NumPy python library. While this function does return an error for each fit, the individual fit 
+Therefore, every valid track is fitted with a linear fit using np.polyfit from the NumPy Python library. While this function does return an error for each fit, the individual fit 
 errors are not recorded. This error is automatically calculated under the assumption that the individual points are statistically independent. This is not
 true for the individual fits because each point is the average of the displacement-squared between different spots $\tau$ apart. This means the same spots
 can factor into multiple different points on the graph. \\
 \\
 We then took the average of the individual linear fits of each track (the black line in Figure 2) and 
-divided the slope of that by 4, which gave us our experimental value for $D$. This value has a statistical error calculated using $\frac{\sigma_{D}}{\sqrt{n}}$ 
+divided the slope of that by 4, which gave us our experimental value for $D$. This value has a statistical error calculated using $\frac{\sigma_{D}}{\sqrt{n}}$, 
 where $\sigma_{D}$ is the standard deviation of $D$ and $n$ is the number of tracks. 
 
 \subsubsection{Determining Diffusivity}
@@ -154,9 +156,9 @@ where $\sigma_{D}$ is the standard deviation of $D$ and $n$ is the number of tra
 \end{figure}
 
 As previously established, $\alpha$ tells us if the particles are truly diffusive. Within error, $\alpha = 1$ for the 50\% water 50\% glycerol solution. 
-For the water solution, $\alpha$ is clearly greater than 1, which implies that there is drift in the water sample~\cite{metzler2000}. In particle tracking, 
+For the water solution, $\alpha$ is clearly greater than 1, which implies that there is drift in the water sample~\cite{metzler2000,qian1991}. In particle tracking, 
 drift is when there is a shift in all particle trajectories due to external factors influencing them. It is currently unknown what may have caused drift in our
-experiment, but possible causes include the influence of gravity from a tilted stage or thermal energy picked up from the environment. 
+experiment, but possible causes include the influence of gravity from a tilted stage or fluid flow from evaporation or convection. 
 
 \section{Results}
 
@@ -164,13 +166,13 @@ experiment, but possible causes include the influence of gravity from a tilted s
     \centering
     \makebox[\textwidth][c]{\includegraphics[width=1.2\textwidth]{plots/combined-beehives.png}}
     \caption{These plots depict the experimental values for the Diffusion Coefficient $D$ (left) and Viscosity $\eta$ (right). 
-    The colored dots are the values calculated for each fo the individual tracks and the black line is the average. The error associated
+    The colored dots are the values calculated for each of the individual tracks, and the black line is the average. The error associated
     with this value comes from dividing the standard deviation of the spread by the square root of the number of tracks.}
     \label{fig:combined-beehives}
 \end{figure}
 
 The experimental value for viscosity of the 50\% glycerol 50\% water solution is higher than that of water. Visually speaking, this makes sense 
-because glycerol moves much slower than water. There are also no extreme outliers in either spread. 
+because glycerol moves much slower than water. 
 
 
 \section{Discussion}
@@ -181,12 +183,12 @@ because glycerol moves much slower than water. There are also no extreme outlier
         \hline
         Water & Experimental & Expected at 22$^\circ$C & $\alpha$ \\
         \hline
-        Diffusion Coefficient, $D$ ($\mu$m$^2$/s) & $6.31 \pm 0.84$ & 3.48~\cite{antonpaar_water} & \multirow{2}{*}{$1.29 \pm 0.06$} \\
+        Diffusion Coefficient, $D$ ($\mu$m$^2$/s) & $6.31 \pm 0.84$ & 3.48~\cite{einstein1905,jia2007,antonpaar_water} & \multirow{2}{*}{$1.29 \pm 0.06$} \\
         \cline{1-3}
-        Viscosity, $\eta$ (mPa$\cdot$s) & $0.58 \pm 0.07$ & 0.95~\cite{antonpaar_water} & \\
+        Viscosity, $\eta$ (mPa$\cdot$s) & $0.53 \pm 0.07$ & 0.95~\cite{antonpaar_water} & \\
         \hline
     \end{tabular}
-    \caption{Shows the experimental and predicted values of $D$ and $\eta$ for pure water. Predicted values come from Anton Paar, a global manufacturer of laboratory instruments.}
+    \caption{Shows the experimental and predicted values of $D$ and $\eta$ for pure water. The predicted $\eta$ comes from Anton Paar, a global manufacturer of laboratory instruments, and the predicted $D$ is calculated from it using Eq.~\ref{eq:Stokes-Einstein-1}.}
     \label{tab:water-values}
 \end{table}
 
@@ -196,16 +198,16 @@ because glycerol moves much slower than water. There are also no extreme outlier
         \hline
         50\% Glycerol 50\% Water & Experimental & Expected at 22$^\circ$C & $\alpha$ \\
         \hline
-        Diffusion Coefficient, $D$ ($\mu$m$^2$/s) & $0.54 \pm 0.12$ & 0.60~\cite{cheng2008} & \multirow{2}{*}{$1.08 \pm 0.09$} \\
+        Diffusion Coefficient, $D$ ($\mu$m$^2$/s) & $0.54 \pm 0.12$ & 0.59~\cite{cheng2008} & \multirow{2}{*}{$1.08 \pm 0.09$} \\
         \cline{1-3}
         Viscosity, $\eta$ (mPa$\cdot$s) & $6.13 \pm 1.33$ & 5.57~\cite{cheng2008} & \\
         \hline
     \end{tabular}
-    \caption{Shows the experimental and predicted values of $D$ and $\eta$ for a solution of 50\% glycerol 50\% water. Predicted values come Cheng's mixing formula~\cite{cheng2008}. See Appendix B for more details.}
+    \caption{Shows the experimental and predicted values of $D$ and $\eta$ for a solution of 50\% glycerol 50\% water. Predicted values come from Cheng's mixing formula~\cite{cheng2008}. See Appendix B for more details.}
     \label{tab:glycerol-values}
 \end{table}
 
-Our experimental values for the 50\% glycerol 50\% water solution were correct within error. Our experimental were not correct for
+Our experimental values for the 50\% glycerol 50\% water solution were correct within error. Our experimental values were not correct for
 pure water. The viscosity was too low and the diffusion coefficient was too high. This fits with the possible explanation that the beads
 in the pure water samples were impacted by drift. 
 
@@ -217,24 +219,25 @@ lag time is as follows when taking into account drift,
     \label{eq:drift}
 \end{equation}
 
-where $v$ is speed. If we fit Eq. 5 to the water tracks, we obtain the values shown in Figure 5. Accounting for drift seems to account for some of 
-the discrepancy and brings the experimental $D$ value for water closer to the expecation value, but it doesn't account for the entire gap. 
-In future iterations of the experiment, it may be worth exploring drift further by purposefully incorporating drift into the experimental set up 
+where $v$ is speed. If we fit Eq.~\ref{eq:drift} to the water tracks, we obtain the values shown in Figure 5. Accounting for drift reduces $D$ 
+from $6.31 \pm 0.84$ to $5.13 \pm 1.52$ $\mu$m$^2$/s, with $v = 2.96 \pm 0.83$ $\mu$m/s. The discrepancy with the expected value of 3.48 $\mu$m$^2$/s 
+falls from $3.4\sigma$ to $1.1\sigma$, although this is partly due to the larger uncertainty of the drift fit. 
+In future iterations of the experiment, it may be worth exploring drift further by purposefully incorporating drift into the experimental setup 
 to understand if what we are seeing in these results is actually drift. More experimental data in general may also make it easier to identify other
 sources of discrepancy.  
 
 \begin{figure}[H]
     \centering
     \makebox[\textwidth][c]{\includegraphics[width=0.6\textwidth]{plots/drift.png}}
-    \caption{This fits Eq. 5 to the water tracks in Figure 2. For some of the tracks that curve downwards, v is set to 0, because there is no sign of drift.}
+    \caption{This fits Eq.~\ref{eq:drift} to the water tracks in Figure 2. For some of the tracks that curve downwards, $v$ is set to 0, because there is no sign of drift.}
     \label{fig:drift-plot}
 \end{figure}
 
 \section{Conclusion}
 
-For the 50\% glycerol 50\% water solution, we found $D = 0.54 \pm 0.12$ $\mu$m$^2$/s and $\eta = 6.13 \pm 1.33$ mPa$\cdot$s, which agree with the expected values of 0.60 $\mu$m$^2$/s and 5.57 mPa$\cdot$s.
-For pure water, we found $D = 6.31 \pm 0.84$ $\mu$m$^2$/s and $\eta = 0.58 \pm 0.07$ mPa$\cdot$s, which do not agree with the expected values of 3.48 $\mu$m$^2$/s and 0.95 mPa$\cdot$s.
-The water samples also had $\alpha = 1.29 \pm 0.06$, which suggests drift. Fitting for drift brought $D$ closer to the expected value but did not close the gap entirely. Errors listed in the results 
+For the 50\% glycerol 50\% water solution, we found $D = 0.54 \pm 0.12$ $\mu$m$^2$/s and $\eta = 6.13 \pm 1.33$ mPa$\cdot$s, which agree with the expected values of 0.59 $\mu$m$^2$/s and 5.57 mPa$\cdot$s.
+For pure water, we found $D = 6.31 \pm 0.84$ $\mu$m$^2$/s and $\eta = 0.53 \pm 0.07$ mPa$\cdot$s, which do not agree with the expected values of 3.48 $\mu$m$^2$/s and 0.95 mPa$\cdot$s.
+The water samples also had $\alpha = 1.29 \pm 0.06$, which suggests drift. Fitting for drift gave $D = 5.13 \pm 1.52$ $\mu$m$^2$/s, which reduced the discrepancy with the expected value from $3.4\sigma$ to $1.1\sigma$, partly because of its larger uncertainty. Errors listed in the results 
 are derived from the standard deviation of the spread. \\
 \\
 Furthermore, since the particle tracking worked well for the 50\% glycerol 50\% water solution, it is likely a useful starting point for measuring viscosity in systems like the inside of cells, where
@@ -258,8 +261,8 @@ the individual bead sizes and expected viscosity values at $25^{\circ}$C. Per-fr
 \end{equation}
 
 where $\Delta r$ is per-frame displacement, $D$ is diffusion coefficient, and $\Delta t$ is time between frames. The conditions used to calculate the values in the table were not a perfect reflection
-of the actual experiment because the actual experimental calculations used $T = 22^{\circ}$C, 50\% glycerol rather than pure glycerol, and a frame rate of 16.07 Hz. We chose the 130 nm fluorescent beads because they are several times larger 
-than the localization error while still giving a large per-frame displacement and may have been easier to image than iron beads. 
+of the actual experiment because the actual experimental calculations used $T = 22^{\circ}$C, 50\% glycerol rather than pure glycerol, and a frame rate of 16.07 Hz. We chose the 130 nm fluorescent beads because their expected per-frame displacement 
+is larger than the localization error, and they may have been easier to image than iron beads. 
 
 \begin{table}[H]
     \centering
